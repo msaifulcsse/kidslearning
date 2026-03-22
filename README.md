@@ -2,7 +2,7 @@
 
 > বাচ্চাদের জন্য বাছাই করা YouTube শিক্ষামূলক ভিডিওর সংকলন — বয়স ৪–৮ বছর
 
-🌐 **Live Site:** [kidslearning.technoration.net](https://kidslearning.technoration.net)
+🌐 **Live Site:** [kidslearningbd.vercel.app](https://kidslearningbd.vercel.app)
 
 ---
 
@@ -78,7 +78,7 @@ kidslearning/
 
 **Md. Saiful Islam**
 - GitHub: [@msaifulcsse](https://github.com/msaifulcsse)
-- Project: [technoration.net](https://technoration.net)
+- Project: [kidslearningbd.vercel.app](https://kidslearningbd.vercel.app)
 
 ---
 
