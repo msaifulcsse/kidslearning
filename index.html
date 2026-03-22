@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="বাচ্চাদের জন্য বাছাই করা শিক্ষামূলক YouTube ভিডিও — বয়স ৪–৮ বছর">
+<meta property="og:title" content="Kids Learning — শিশুর শিক্ষামূলক ভিডিও লিস্ট">
+<meta property="og:description" content="ইসলামিক, বাংলা, ইংরেজি, গণিত, বিজ্ঞান — ৭টি ক্যাটাগরিতে বাছাই করা ভিডিও">
+<title>Kids Learning — শিশুর শিক্ষামূলক ভিডিও</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --border: #e8e6e1;
+    --text: #1a1814;
+    --muted: #7a7670;
+    --accent: #2d6a4f;
+    --accent-light: #e8f5ee;
+    --danger: #c0392b;
+    --warn-bg: #fff8e6;
+    --warn-border: #f5c842;
+    --radius: 12px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', 'Noto Sans Bengali', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 4rem;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.025) 40px,
+      rgba(255,255,255,0.025) 80px
+    );
+  }
+  header h1 {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  header p {
+    font-size: 14px;
+    opacity: 0.8;
+    position: relative;
+  }
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    position: relative;
+  }
+  .badge {
+    font-size: 12px;
+    padding: 4px 12px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    color: #fff;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    max-width: 860px;
+    margin: 1.5rem auto 0;
+    padding: 0 1rem;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  #progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 6px;
+  }
+  #status {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    max-width: 860px;
+    margin: 1.2rem auto 0;
+    padding: 0 1rem;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .filter-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* SUMMARY */
+  .summary {
+    max-width: 860px;
+    margin: 1rem auto 0;
+    padding: 0 1rem;
+    display: none;
+  }
+  .summary-inner {
+    background: var(--accent-light);
+    border: 1px solid #b7dfc8;
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 1.5rem auto 0;
+    padding: 0 1rem;
+  }
+
+  /* CATEGORY */
+  .cat-section { margin-bottom: 2rem; }
+  .cat-section[data-hidden="true"] { display: none; }
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .cat-icon { font-size: 18px; }
+  .cat-name { font-size: 14px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; color: var(--muted); }
+  .cat-count {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-left: auto;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px 10px 10px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .thumb-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 88px;
+    height: 60px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--border);
+  }
+  .thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .play-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .card:hover .play-overlay { opacity: 1; }
+  .play-icon {
+    width: 26px;
+    height: 26px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #c00;
+    padding-left: 2px;
+  }
+  .num-badge {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .info { flex: 1; min-width: 0; }
+  .vtitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 3px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .vtitle.loading { color: #ccc; font-weight: 400; font-style: italic; }
+  .vchan { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .watch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--danger);
+    text-decoration: none;
+    padding: 3px 10px;
+    border: 1px solid #e8b4b0;
+    border-radius: 6px;
+    background: #fff5f5;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .watch-btn:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  /* SKELETON */
+  .skel { background: linear-gradient(90deg, #f0efeb 25%, #e8e6e1 50%, #f0efeb 75%); background-size: 200%; animation: shimmer 1.4s infinite; border-radius: 6px; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 1.5rem 1rem;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+
+  @media (max-width: 480px) {
+    .thumb-wrap { width: 70px; height: 50px; }
+    .vtitle { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎬 Kids Learning</h1>
+  <p>বাচ্চাদের জন্য বাছাই করা শিক্ষামূলক YouTube ভিডিও</p>
+  <div class="badge-row">
+    <span class="badge">বয়স ৪–৮ বছর</span>
+    <span class="badge">৭+ ক্যাটাগরি</span>
+    <span class="badge">বাংলা · English · Arabic</span>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-track"><div id="progress-fill"></div></div>
+  <div id="status">⏳ ভিডিও তথ্য লোড হচ্ছে...</div>
+</div>
+
+<div class="filter-bar" id="filter-bar" style="display:none">
+  <span class="filter-label">ক্যাটাগরি:</span>
+  <button class="filter-btn active" onclick="filterCat('all')">সব</button>
+</div>
+
+<div class="summary" id="summary">
+  <div class="summary-inner" id="summary-text"></div>
+</div>
+
+<main id="main-content"></main>
+
+<footer>
+  তৈরি করেছেন <a href="https://github.com/msaifulcsse" target="_blank">@msaifulcsse</a> ·
+  শিশুর সুন্দর ভবিষ্যতের জন্য 💚 ·
+  <a href="https://github.com/msaifulcsse/kidslearning" target="_blank">GitHub</a>
+</footer>
+
+<script>
+const VIDEO_IDS = [
+  "SaBQIU0T_xg","QFdLgfy63cc","TxoqJ0Pmux0","5_NGM7OUcsk","Q-4XZzyUe_g",
+  "7APNVVdrx5M","ZJEIKkPXirg","Hw9f2dARxus","x6D51-pz2A4","K_Aq4H03Nm4",
+  "JT0MmZcJ2Vw","teif6M9FjHE","jlzX8jt0Now","PUzl6d7x7k4","VdzzE20zQC8",
+  "b25g4nZTHvM","6SzjlsuyTdk","oHUVxkx8QRo","owppK-GHPTU","yzUYYmIVANQ",
+  "YgG2PY72uwI","lSx2TGR5hsY","j1qC6HQf7Yc","sbTcwlAGTgg","IP67-0cL_Ag",
+  "yQn0z6xa8II","5Vs0eToRFUI","wxMrtK-kYnE","sKJoXdrOT70","KQF9WdZrH_c",
+  "p15IrEuhYmo","v6ubvEJ3KGM","rBCiByfiIZ0","77O_UC2YV3w","HC8TyL3x9LI",
+  "4VpiuY_C5Ok","8YQF3S_xxhQ","Ah9aK8dusdI","rN_xKe8Z2yw","SwFk4GbFa9I",
+  "zN69blA-X1s","UoEQrhVLRnc","mbjwFB3fy3k","zJWJ65HmZUw","vwCro8ziHX0",
+  "WZk197Rf5LQ","4qS5bKCkHos","i0eSf7oYsXE","cHqfk5lMw-E","25lhpOtTmyg",
+  "AwW8s_r4g4w","53dQ5gI9qyE","AdnlazzkWgU","-Q484NUdC9o","9YRhdaINl70",
+  "la-XRTjEzs4","SsyAcuIndQE","BpbpmopTc44","G70OrEOj_nc","L8A4XbM5sXA",
+  "NZ7F3ns8jqA","gGslvfeQocU","21D7QP9cN9s","nVTuiSo0mAE","0T8eKTurrKo",
+  "qOi3dvKZOK0","mMM55nvIHSs","ZHytx5n5KF8","IJfWQ9jtg1k","-VaoMnJRPVo",
+  "23wAuWI1Hko","D-UrY8P_dQM"
+];
+const UNIQUE_IDS = [...new Set(VIDEO_IDS)];
+
+const CATS = [
+  { id: 'islamic', icon: '☪️', label: 'Islamic / Quran / Nasheed', pattern: /islam|quran|nasheed|deen|omar.*hana|hana.*omar|zaky|iqra.*cartoon|muslim|arabic|pray|salah|bismillah|allah|prophet|hadith|hamd|naat|gojol|namaz|seerah|wudu|nabi/i },
+  { id: 'bangla',  icon: '🇧🇩', label: 'Bangla Learning',           pattern: /bangla|বাংলা|bengali|sisimpur|chuchu.*bangla|chander|বর্ণ|ছড়া|rhyme.*bangla|bangla.*rhyme|bengali.*rhyme|baby.*bangla|বাংলা/i },
+  { id: 'english', icon: '🇬🇧', label: 'English Learning',          pattern: /english|alphabet|abc|phonics|letter|vocabulary|learn.*english|british|peppa|bluey|sesame|blippi|emma.*english/i },
+  { id: 'math',    icon: '🔢', label: 'Mathematics',               pattern: /math|number|count|addition|subtract|shape|geometry|measure|calcul|fraction|multiply/i },
+  { id: 'science', icon: '🔬', label: 'Science & Technology',      pattern: /science|scishowkid|crash course|biology|chemistry|physics|nature|animal|planet|space|earth|ecosystem|weather|volcano|dino|experiment|technology|robot/i },
+  { id: 'health',  icon: '🏥', label: 'Health & Life Skills',      pattern: /health|doctor|hospital|medicine|wash.*hand|hygiene|food|nutrition|exercise|yoga|body|sick|clean|brush|tooth|sleep|safe|germs/i },
+  { id: 'world',   icon: '🌍', label: 'World & General Knowledge', pattern: /history|world|country|geography|map|war|culture|flag|continent|current|news|global|dora|discovery/i },
+  { id: 'cartoon', icon: '🎭', label: 'Entertainment Cartoon',     pattern: /masha|sheriff|maya.*bee|talking.*tom|wildbrain|cartoon|nick.*jr|disney|babybus|baby.*shark|vlad|niki/i },
+  { id: 'general', icon: '📚', label: 'General Educational',       pattern: null },
+];
+
+function categorize(title, author) {
+  const text = (title + ' ' + author).toLowerCase();
+  for (const cat of CATS) {
+    if (cat.pattern && cat.pattern.test(text)) return cat.id;
+  }
+  return 'general';
+}
+
+const store = {};
+let loaded = 0;
+
+async function fetchVideo(id) {
+  try {
+    const r = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${id}`);
+    const d = await r.json();
+    store[id] = { title: d.title || '(শিরোনাম পাওয়া যায়নি)', author: d.author_name || '' };
+  } catch {
+    store[id] = { title: '(লোড ব্যর্থ)', author: '' };
+  }
+  loaded++;
+  const pct = Math.round((loaded / UNIQUE_IDS.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('status').textContent = `⏳ লোড: ${loaded} / ${UNIQUE_IDS.length} ভিডিও (${pct}%)`;
+  if (loaded === UNIQUE_IDS.length) onAllLoaded();
+}
+
+function onAllLoaded() {
+  document.getElementById('status').textContent = `✅ সব ${UNIQUE_IDS.length}টি ভিডিও লোড সম্পন্ন`;
+  document.querySelector('.progress-track').style.display = 'none';
+  setTimeout(() => document.getElementById('progress-fill').parentElement.parentElement.style.display = 'none', 800);
+
+  // Group
+  const groups = {};
+  CATS.forEach(c => groups[c.id] = []);
+  let globalNum = 1;
+  UNIQUE_IDS.forEach(id => {
+    const v = store[id];
+    const cat = categorize(v.title, v.author);
+    groups[cat].push({ id, ...v, num: globalNum++ });
+  });
+
+  // Render
+  const main = document.getElementById('main-content');
+  main.innerHTML = '';
+  const filterBar = document.getElementById('filter-bar');
+  filterBar.style.display = 'flex';
+  let totalShown = 0;
+
+  CATS.forEach(cat => {
+    const videos = groups[cat.id] || [];
+    if (!videos.length) return;
+    totalShown += videos.length;
+
+    // Add filter button
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.textContent = `${cat.icon} ${cat.label.split('/')[0].trim()}`;
+    btn.onclick = () => filterCat(cat.id);
+    btn.dataset.cat = cat.id;
+    filterBar.appendChild(btn);
+
+    // Render section
+    const sec = document.createElement('section');
+    sec.className = 'cat-section';
+    sec.dataset.cat = cat.id;
+
+    let cardsHtml = videos.map(v => `
+      <div class="card">
+        <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" style="text-decoration:none;flex-shrink:0">
+          <div class="thumb-wrap">
+            <img class="thumb" src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" loading="lazy" alt="${v.title}">
+            <div class="play-overlay"><div class="play-icon">▶</div></div>
+            <div class="num-badge">${v.num}</div>
+          </div>
+        </a>
+        <div class="info">
+          <div class="vtitle">${v.title}</div>
+          <div class="vchan">${v.author}</div>
+          <a class="watch-btn" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
+            ▶ YouTube-এ দেখো
+          </a>
+        </div>
+      </div>`).join('');
+
+    sec.innerHTML = `
+      <div class="cat-header">
+        <span class="cat-icon">${cat.icon}</span>
+        <span class="cat-name">${cat.label}</span>
+        <span class="cat-count">${videos.length}টি ভিডিও</span>
+      </div>
+      ${cardsHtml}`;
+    main.appendChild(sec);
+  });
+
+  document.getElementById('summary-text').textContent =
+    `✅ মোট ${totalShown}টি ভিডিও · ${CATS.filter(c => (groups[c.id]||[]).length).length}টি ক্যাটাগরিতে সাজানো · ${VIDEO_IDS.length - UNIQUE_IDS.length}টি duplicate বাদ দেওয়া হয়েছে`;
+  document.getElementById('summary').style.display = 'block';
+}
+
+window.filterCat = function(catId) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  const activeBtn = catId === 'all'
+    ? document.querySelector('.filter-btn')
+    : document.querySelector(`.filter-btn[data-cat="${catId}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  document.querySelectorAll('.cat-section').forEach(sec => {
+    sec.dataset.hidden = (catId !== 'all' && sec.dataset.cat !== catId) ? 'true' : 'false';
+  });
+};
+
+// Render skeletons
+const main = document.getElementById('main-content');
+main.innerHTML = UNIQUE_IDS.map((id, i) => `
+  <div class="card">
+    <div class="thumb-wrap skel" style="flex-shrink:0"></div>
+    <div class="info">
+      <div class="vtitle loading skel" style="height:16px;width:80%;margin-bottom:6px">&nbsp;</div>
+      <div class="skel" style="height:12px;width:40%;margin-bottom:8px;border-radius:4px">&nbsp;</div>
+      <div class="skel" style="height:24px;width:100px;border-radius:6px">&nbsp;</div>
+    </div>
+  </div>`).join('');
+
+// Fetch all
+UNIQUE_IDS.forEach((id, i) => setTimeout(() => fetchVideo(id), i * 70));
+</script>
+</body>
+</html>
