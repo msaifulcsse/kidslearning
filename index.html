@@ -297,6 +297,112 @@
     .thumb-wrap { width: 70px; height: 50px; }
     .vtitle { font-size: 13px; }
   }
+
+  /* TABS */
+  .tab-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    max-width: 100%;
+    justify-content: center;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { color: var(--accent); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* CHANNEL CARDS */
+  .ch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.8rem;
+  }
+  .ch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .ch-card:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,0,0,0.09); }
+  .ch-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .ch-info { flex: 1; min-width: 0; }
+  .ch-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-handle { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-visit {
+    font-size: 11px;
+    color: var(--danger);
+    font-weight: 600;
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border: 1px solid #e8b4b0;
+    border-radius: 6px;
+    background: #fff5f5;
+  }
+  .ch-cat-section { margin-bottom: 2rem; }
+  .ch-filter-bar {
+    max-width: 860px;
+    margin: 1.2rem auto 0;
+    padding: 0 1rem;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .ch-summary {
+    max-width: 860px;
+    margin: 1rem auto 0.5rem;
+    padding: 0 1rem;
+  }
+  .ch-summary-inner {
+    background: var(--accent-light);
+    border: 1px solid #b7dfc8;
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  @media (max-width: 480px) {
+    .ch-grid { grid-template-columns: 1fr; }
+    .tab-btn { padding: 12px 18px; font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -311,21 +417,43 @@
   </div>
 </header>
 
-<div class="progress-wrap">
-  <div class="progress-track"><div id="progress-fill"></div></div>
-  <div id="status">⏳ ভিডিও তথ্য লোড হচ্ছে...</div>
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('videos')" id="tab-videos">🎬 ভিডিও</button>
+  <button class="tab-btn" onclick="switchTab('channels')" id="tab-channels">📺 চ্যানেল (55)</button>
+</nav>
+
+<div class="tab-panel active" id="panel-videos">
+  <div class="progress-wrap">
+    <div class="progress-track"><div id="progress-fill"></div></div>
+    <div id="status">⏳ ভিডিও তথ্য লোড হচ্ছে...</div>
+  </div>
+  <div class="filter-bar" id="filter-bar" style="display:none">
+    <span class="filter-label">ক্যাটাগরি:</span>
+    <button class="filter-btn active" onclick="filterCat('all')">সব</button>
+  </div>
+  <div class="summary" id="summary">
+    <div class="summary-inner" id="summary-text"></div>
+  </div>
+  <main id="main-content"></main>
 </div>
 
-<div class="filter-bar" id="filter-bar" style="display:none">
-  <span class="filter-label">ক্যাটাগরি:</span>
-  <button class="filter-btn active" onclick="filterCat('all')">সব</button>
+<div class="tab-panel" id="panel-channels">
+  <div class="ch-filter-bar">
+    <span class="filter-label">ক্যাটাগরি:</span>
+    <button class="filter-btn active" onclick="filterCh('all',this)">সব</button>
+    <button class="filter-btn" onclick="filterCh('english',this)">🇬🇧 English</button>
+    <button class="filter-btn" onclick="filterCh('math',this)">🔢 Math</button>
+    <button class="filter-btn" onclick="filterCh('science',this)">🔬 Science</button>
+    <button class="filter-btn" onclick="filterCh('health',this)">🏥 Health</button>
+    <button class="filter-btn" onclick="filterCh('islamic',this)">☪️ Islamic</button>
+    <button class="filter-btn" onclick="filterCh('bangla',this)">🇧🇩 Bangla</button>
+    <button class="filter-btn" onclick="filterCh('cartoon',this)">🎭 Cartoon</button>
+  </div>
+  <div class="ch-summary">
+    <div class="ch-summary-inner">📺 মোট ৫৫টি YouTube চ্যানেল · ৮টি ক্যাটাগরিতে সাজানো · বয়স ৪–৮ বছরের শিশুদের জন্য বাছাই করা</div>
+  </div>
+  <div style="max-width:860px;margin:1.2rem auto 0;padding:0 1rem" id="ch-content"></div>
 </div>
-
-<div class="summary" id="summary">
-  <div class="summary-inner" id="summary-text"></div>
-</div>
-
-<main id="main-content"></main>
 
 <footer>
   তৈরি করেছেন <a href="https://github.com/msaifulcsse" target="_blank">@msaifulcsse</a> ·
@@ -333,37 +461,9 @@
   <a href="https://github.com/msaifulcsse/kidslearning" target="_blank">GitHub</a>
 </footer>
 
+<script src="data.js"></script>
 <script>
-const VIDEO_IDS = [
-  "SaBQIU0T_xg","QFdLgfy63cc","TxoqJ0Pmux0","5_NGM7OUcsk","Q-4XZzyUe_g",
-  "7APNVVdrx5M","ZJEIKkPXirg","Hw9f2dARxus","x6D51-pz2A4","K_Aq4H03Nm4",
-  "JT0MmZcJ2Vw","teif6M9FjHE","jlzX8jt0Now","PUzl6d7x7k4","VdzzE20zQC8",
-  "b25g4nZTHvM","6SzjlsuyTdk","oHUVxkx8QRo","owppK-GHPTU","yzUYYmIVANQ",
-  "YgG2PY72uwI","lSx2TGR5hsY","j1qC6HQf7Yc","sbTcwlAGTgg","IP67-0cL_Ag",
-  "yQn0z6xa8II","5Vs0eToRFUI","wxMrtK-kYnE","sKJoXdrOT70","KQF9WdZrH_c",
-  "p15IrEuhYmo","v6ubvEJ3KGM","rBCiByfiIZ0","77O_UC2YV3w","HC8TyL3x9LI",
-  "4VpiuY_C5Ok","8YQF3S_xxhQ","Ah9aK8dusdI","rN_xKe8Z2yw","SwFk4GbFa9I",
-  "zN69blA-X1s","UoEQrhVLRnc","mbjwFB3fy3k","zJWJ65HmZUw","vwCro8ziHX0",
-  "WZk197Rf5LQ","4qS5bKCkHos","i0eSf7oYsXE","cHqfk5lMw-E","25lhpOtTmyg",
-  "AwW8s_r4g4w","53dQ5gI9qyE","AdnlazzkWgU","-Q484NUdC9o","9YRhdaINl70",
-  "la-XRTjEzs4","SsyAcuIndQE","BpbpmopTc44","G70OrEOj_nc","L8A4XbM5sXA",
-  "NZ7F3ns8jqA","gGslvfeQocU","21D7QP9cN9s","nVTuiSo0mAE","0T8eKTurrKo",
-  "qOi3dvKZOK0","mMM55nvIHSs","ZHytx5n5KF8","IJfWQ9jtg1k","-VaoMnJRPVo",
-  "23wAuWI1Hko","D-UrY8P_dQM"
-];
 const UNIQUE_IDS = [...new Set(VIDEO_IDS)];
-
-const CATS = [
-  { id: 'islamic', icon: '☪️', label: 'Islamic / Quran / Nasheed', pattern: /islam|quran|nasheed|deen|omar.*hana|hana.*omar|zaky|iqra.*cartoon|muslim|arabic|pray|salah|bismillah|allah|prophet|hadith|hamd|naat|gojol|namaz|seerah|wudu|nabi/i },
-  { id: 'bangla',  icon: '🇧🇩', label: 'Bangla Learning',           pattern: /bangla|বাংলা|bengali|sisimpur|chuchu.*bangla|chander|বর্ণ|ছড়া|rhyme.*bangla|bangla.*rhyme|bengali.*rhyme|baby.*bangla|বাংলা/i },
-  { id: 'english', icon: '🇬🇧', label: 'English Learning',          pattern: /english|alphabet|abc|phonics|letter|vocabulary|learn.*english|british|peppa|bluey|sesame|blippi|emma.*english/i },
-  { id: 'math',    icon: '🔢', label: 'Mathematics',               pattern: /math|number|count|addition|subtract|shape|geometry|measure|calcul|fraction|multiply/i },
-  { id: 'science', icon: '🔬', label: 'Science & Technology',      pattern: /science|scishowkid|crash course|biology|chemistry|physics|nature|animal|planet|space|earth|ecosystem|weather|volcano|dino|experiment|technology|robot/i },
-  { id: 'health',  icon: '🏥', label: 'Health & Life Skills',      pattern: /health|doctor|hospital|medicine|wash.*hand|hygiene|food|nutrition|exercise|yoga|body|sick|clean|brush|tooth|sleep|safe|germs/i },
-  { id: 'world',   icon: '🌍', label: 'World & General Knowledge', pattern: /history|world|country|geography|map|war|culture|flag|continent|current|news|global|dora|discovery/i },
-  { id: 'cartoon', icon: '🎭', label: 'Entertainment Cartoon',     pattern: /masha|sheriff|maya.*bee|talking.*tom|wildbrain|cartoon|nick.*jr|disney|babybus|baby.*shark|vlad|niki/i },
-  { id: 'general', icon: '📚', label: 'General Educational',       pattern: null },
-];
 
 function categorize(title, author) {
   const text = (title + ' ' + author).toLowerCase();
@@ -490,6 +590,49 @@ main.innerHTML = UNIQUE_IDS.map((id, i) => `
 
 // Fetch all
 UNIQUE_IDS.forEach((id, i) => setTimeout(() => fetchVideo(id), i * 70));
+
+// ── TAB SWITCHING ──────────────────────────────────────────────
+window.switchTab = function(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+};
+
+function renderChannels() {
+  const container = document.getElementById('ch-content');
+  let html = '';
+  CHANNEL_CATS.forEach(cat => {
+    html += `<div class="ch-cat-section" data-chcat="${cat.id}">
+      <div class="cat-header">
+        <span class="cat-icon">${cat.icon}</span>
+        <span class="cat-name">${cat.label}</span>
+        <span class="cat-count">${cat.channels.length}টি চ্যানেল</span>
+      </div>
+      <div class="ch-grid">`;
+    cat.channels.forEach(ch => {
+      html += `<a class="ch-card" href="${ch.url}" target="_blank" rel="noopener">
+        <div class="ch-avatar" style="background:${cat.color};color:${cat.textColor}">${ch.emoji}</div>
+        <div class="ch-info">
+          <div class="ch-name">${ch.name}</div>
+          <div class="ch-handle">${ch.handle}</div>
+        </div>
+        <span class="ch-visit">Visit</span>
+      </a>`;
+    });
+    html += '</div></div>';
+  });
+  container.innerHTML = html;
+}
+renderChannels();
+
+window.filterCh = function(catId, btn) {
+  document.querySelectorAll('.ch-filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.ch-cat-section').forEach(sec => {
+    sec.style.display = (catId === 'all' || sec.dataset.chcat === catId) ? 'block' : 'none';
+  });
+};
 </script>
 </body>
 </html>
